@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Montserrat"; src: url("/fonts/Montserrat-900.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("/fonts/Montserrat-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Anton"; src: url("/fonts/Anton.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Bebas Neue"; src: url("/fonts/BebasNeue.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("/fonts/Poppins-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/Inter-600.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Bangers"; src: url("/fonts/Bangers.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Archivo Black"; src: url("/fonts/ArchivoBlack.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Noto Sans Malayalam"; src: url("/fonts/NotoSansMalayalam-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+@theme {
+  --color-ink-950: #08080b;
+  --color-ink-900: #0e0e13;
+  --color-ink-850: #13131a;
+  --color-ink-800: #191922;
+  --color-ink-700: #23232f;
+  --color-ink-600: #30303f;
+  --color-ink-500: #4a4a5e;
+  --color-ink-400: #7a7a91;
+  --color-ink-300: #a9a9bd;
+  --color-ink-100: #ececf3;
+  --color-volt: #c8ff3d;
+  --color-volt-dim: #9bc72a;
+  --color-hot: #ff3d7f;
+  --color-sky: #4cc9ff;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Archivo Black", "Inter", sans-serif;
+}
+
+html, body { height: 100%; }
+body {
+  background: var(--color-ink-950);
+  color: var(--color-ink-100);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum";
+  -webkit-font-smoothing: antialiased;
+}
+
+* { scrollbar-width: thin; scrollbar-color: var(--color-ink-600) transparent; }
+
+input[type="range"] { accent-color: var(--color-volt); }
+input[type="color"] { -webkit-appearance: none; border: none; padding: 0; background: none; }
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type="color"]::-webkit-color-swatch { border: 1px solid var(--color-ink-600); border-radius: 6px; }
+
+.no-select { user-select: none; -webkit-user-select: none; }
+
+@keyframes kp-stripes { from { background-position: 0 0; } to { background-position: 40px 0; } }
+.kp-busy-bar {
+  background-image: repeating-linear-gradient(45deg, var(--color-volt) 0 10px, var(--color-volt-dim) 10px 20px);
+  animation: kp-stripes 0.8s linear infinite;
+}
+
+/* Style-gallery preview animations */
+@keyframes kp-zoom-k { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.18) rotate(-1.5deg); } 30% { transform: scale(1.04); } }
+.kp-zoom { animation: kp-zoom-k 0.8s ease-out infinite; }
+@keyframes kp-cuts-k { 0%, 24% { transform: translateX(0); } 25%, 49% { transform: translateX(-30%); } 50%, 74% { transform: translateX(25%) scaleX(-1); } 75%, 100% { transform: translateX(-10%); } }
+.kp-cuts { animation: kp-cuts-k 3s steps(1) infinite; }
+@keyframes kp-flash-k { 0%, 3% { opacity: 0.85; } 10%, 100% { opacity: 0; } }
+.kp-flash { animation: kp-flash-k 3s linear infinite; opacity: 0; }
+@keyframes kp-beat-k { 0%, 20% { transform: scale(1.6); background: var(--color-volt); } 30%, 100% { transform: scale(1); } }
+.kp-beat { animation: kp-beat-k 3s linear infinite; }
